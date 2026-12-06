@@ -12,6 +12,9 @@ import {
   AudioLines,
   BarChart3,
   Compass,
+  Car,
+  Globe2,
+  BriefcaseBusiness,
 } from "lucide-react";
 import { projects } from "../data/portfolioData";
 import SpotlightCard from "./ui/SpotlightCard";
@@ -53,6 +56,21 @@ function ArchitecturalPreview({ type, title }) {
       icon: Compass,
       badge: "Smart Routing • Socket.io • Stripe",
       nodes: ["Route Planner", "Live Threads", "Stripe Checkout"],
+    },
+    rideway: {
+      icon: Car,
+      badge: "AI Aadhaar OCR • Razorpay • Maps",
+      nodes: ["Fleet Search", "Tesseract KYC", "Razorpay Pay"],
+    },
+    xplorevo: {
+      icon: Globe2,
+      badge: "AutoNodeAPI • Socket.io • Swagger",
+      nodes: ["Tour Packages", "Ambassadors", "Live Alerts"],
+    },
+    servicebook: {
+      icon: BriefcaseBusiness,
+      badge: "Marketplace • Admin • Mobile App",
+      nodes: ["Worker Booking", "Admin Portal", "Escrow Pay"],
     },
   };
   const cfg = configs[type] || configs.terminal;
