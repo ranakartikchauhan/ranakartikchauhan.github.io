@@ -1,124 +1,62 @@
 import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
-import {
-  AiFillGithub,
-  AiOutlineTwitter,
-  AiFillInstagram,
-  AiOutlineMail,
-} from "react-icons/ai";
-import { FaLinkedinIn } from "react-icons/fa";
+import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
+import { profile } from "../data/portfolioData";
 
-function Footer() {
-  let date = new Date();
-  let year = date.getFullYear();
+export default function Footer() {
+  const year = new Date().getFullYear();
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <Container fluid className="footer">
-      <Row>
-        <Col md={12} className="home-about-social">
-          <h1>FIND ME ON</h1>
-          <p>
-            Call or Whatsapp: <span className="purple">+91 6396934224</span> | Email: <a href="mailto:kartikchauhan336@gmail.com" className="purple" style={{ textDecoration: "none" }}>kartikchauhan336@gmail.com</a>
-          </p>
-          <ul className="home-about-social-links">
-            <li className="social-icons">
-              <a
-                href="mailto:kartikchauhan336@gmail.com"
-                className="icon-colour home-social-icons"
-                title="Email Me"
-              >
-                <AiOutlineMail />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://github.com/ranakartikchauhan"
-                target="_blank"
-                rel="noreferrer"
-                className="icon-colour home-social-icons"
-                title="GitHub"
-              >
-                <AiFillGithub />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://www.linkedin.com/in/ranakartikchauhan/"
-                target="_blank"
-                rel="noreferrer"
-                className="icon-colour home-social-icons"
-                title="LinkedIn"
-              >
-                <FaLinkedinIn />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://www.instagram.com/kartik_chauhan_336"
-                target="_blank"
-                rel="noreferrer"
-                className="icon-colour home-social-icons"
-                title="Instagram"
-              >
-                <AiFillInstagram />
-              </a>
-            </li>
-          </ul>
-        </Col>
-      </Row>
-      <Row>
-        <Col md="4" className="footer-copywright">
-          <h3>Designed and Developed by KARTIK CHAUHAN</h3>
-        </Col>
-        <Col md="4" className="footer-copywright">
-          <h3>Copyright © {year} kartikResume</h3>
-        </Col>
-        <Col md="4" className="footer-body">
-          <ul className="footer-icons">
-            <li className="social-icons">
-              <a
-                href="https://github.com/ranakartikchauhan"
-                style={{ color: "white" }}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <AiFillGithub />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="/"
-                style={{ color: "white" }}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <AiOutlineTwitter />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://www.linkedin.com/in/ranakartikchauhan/"
-                style={{ color: "white" }}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <FaLinkedinIn />
-              </a>
-            </li>
-            <li className="social-icons">
-              <a
-                href="https://www.instagram.com/kartik_chauhan_336"
-                style={{ color: "white" }}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <AiFillInstagram />
-              </a>
-            </li>
-          </ul>
-        </Col>
-      </Row>
-    </Container>
+    <footer className="border-t border-[var(--border-subtle)] py-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="text-xs sm:text-sm text-[var(--text-secondary)] text-center sm:text-left">
+          Designed &amp; Engineered by{" "}
+          <span className="font-semibold text-[var(--text-primary)]">
+            {profile.name}
+          </span>{" "}
+          • © {year}
+        </div>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={profile.github}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            <Github className="h-4 w-4" />
+          </a>
+          <a
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            <Linkedin className="h-4 w-4" />
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            aria-label="Email"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
+
+          <button
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="ml-2 inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+          >
+            Top
+            <ArrowUp className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      </div>
+    </footer>
   );
 }
-
-export default Footer;

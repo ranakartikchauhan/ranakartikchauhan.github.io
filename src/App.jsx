@@ -1,50 +1,51 @@
-import React, { useState, useEffect } from "react";
-import Preloader from "../src/components/Pre";
+import React from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { ThemeProvider } from "./context/ThemeContext";
 import Navbar from "./components/Navbar";
-import Home from "./components/Home/Home";
-import About from "./components/About/About";
-import Projects from "./components/Projects/Projects";
+import Hero from "./components/Hero";
+import ImpactStrip from "./components/ImpactStrip";
+import ExperienceSection from "./components/ExperienceSection";
+import ProjectsSection from "./components/ProjectsSection";
+import SkillsAndActivitySection from "./components/SkillsAndActivitySection";
+import ResumeAndContactSection from "./components/ResumeAndContactSection";
 import Footer from "./components/Footer";
-import Resume from "./components/Resume/ResumeNew";
-import {
-  BrowserRouter
-} from "react-router-dom";
-import ScrollToTop from "./components/ScrollToTop";
-import "./style.css";
-import "./App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
-import Experience from "./components/Experience/Experience";
-import Education from "./components/Education/Education";
 
-function App() {
-  const [load, upadateLoad] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      upadateLoad(false);
-    }, 1200);
-
-    return () => clearTimeout(timer);
-  }, []);
+function PortfolioShell() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   return (
-    <BrowserRouter>
-      <Preloader load={load} />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Navbar />
-        <ScrollToTop />
-        <div>
-          <section id="home"><Home /></section>
-          <section id="experience"><Experience/></section>
-          <section id="projects"><Projects /></section>
-          <section id="about"><About /></section>
-          <section id="education"><Education /></section>
-          <section id="resume"><Resume /></section>
-        </div>
-        <Footer />
-      </div>
-    </BrowserRouter>
+    <div className="relative min-h-screen bg-engineering-grid">
+      {/* Top Scroll Progress Indicator */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-indigo-500 via-cyan-400 to-emerald-400"
+      />
+
+      <Navbar />
+
+      <main>
+        <Hero />
+        <ImpactStrip />
+        <ExperienceSection />
+        <ProjectsSection />
+        <SkillsAndActivitySection />
+        <ResumeAndContactSection />
+      </main>
+
+      <Footer />
+    </div>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <ThemeProvider>
+      <PortfolioShell />
+    </ThemeProvider>
+  );
+}
